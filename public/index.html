@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo de Muestras · Base de Exploración Planetaria</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Catálogo de Muestras</h1>
+      <p class="subtitle">Base de Exploración Planetaria · muestras geológicas y anomalías biológicas</p>
+    </div>
+    <div class="api-switch" role="radiogroup" aria-label="API que usa la interfaz">
+      <span>Usar API:</span>
+      <label><input type="radio" name="api" value="rest" checked> REST</label>
+      <label><input type="radio" name="api" value="graphql"> GraphQL</label>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel">
+      <h2 id="form-title">Registrar muestra</h2>
+      <form id="sample-form" novalidate>
+        <input type="hidden" id="sample-id">
+        <label>Título
+          <input id="title" maxlength="120" placeholder="Ej: Geoda de cuarzo azul">
+        </label>
+        <label>Descripción
+          <textarea id="description" rows="3" maxlength="1000" placeholder="¿Qué se encontró?"></textarea>
+        </label>
+        <div class="row">
+          <label>Estado <select id="status"></select></label>
+          <label>Sector o bioma <select id="sector"></select></label>
+        </div>
+        <label>Fecha de recolección
+          <input type="date" id="collectedAt">
+        </label>
+        <fieldset>
+          <legend>Propiedades detectadas</legend>
+          <div id="properties" class="checks"></div>
+        </fieldset>
+        <div class="actions">
+          <button type="submit" id="submit-btn">Registrar</button>
+          <button type="button" id="cancel-btn" class="secondary" hidden>Cancelar edición</button>
+        </div>
+        <p id="form-message" class="message" role="status"></p>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="list-header">
+        <h2>Muestras registradas</h2>
+        <div class="filters">
+          <select id="filter-status" aria-label="Filtrar por estado"></select>
+          <select id="filter-sector" aria-label="Filtrar por sector"></select>
+          <button type="button" id="refresh-btn" class="secondary">Filtrar</button>
+        </div>
+      </div>
+      <div id="samples" class="cards"></div>
+    </section>
+
+    <section class="panel log-panel">
+      <h2>Última petición enviada</h2>
+      <pre id="request-log">Todavía no se ha hecho ninguna petición.</pre>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
