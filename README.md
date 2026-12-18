@@ -7,6 +7,8 @@ Servidor en **NestJS** que expone una **API REST** y una **API GraphQL** para ca
 
 **Integrantes:**
 - Andrés Viera
+- Naim Chelhot
+- Carlos Belfort
 
 ---
 
