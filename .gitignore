@@ -1,0 +1,25 @@
+# Dependencias (se instalan con npm install, nunca se suben)
+node_modules/
+
+# Código compilado
+dist/
+*.tsbuildinfo
+
+# Variables de entorno (pueden tener secretos, nunca se suben)
+.env
+.env.*
+!.env.example
+
+# Logs generados por el servidor
+logs/
+*.log
+npm-debug.log*
+
+# Editores y sistema operativo
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Reportes de pruebas
+coverage/
